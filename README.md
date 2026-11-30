@@ -4,4 +4,4 @@ A WoW Forever addon (Interface 16001). It lists the rare, epic and legendary gea
 
 Get it from CurseForge: https://www.curseforge.com/projects/1798339
 
-Items.lua and History.lua are made from the game's own item tables, so don't edit them by hand. Each commit here is one released version.
+Items.lua and History.lua are made from the game's own item tables, so don't edit them by hand. Each commit here is one released version. MIT license, see LICENSE.
