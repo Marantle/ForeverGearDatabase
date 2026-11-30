@@ -35,8 +35,6 @@ for i, slot in ipairs({
     ORDER[slot] = i
 end
 
--- Items.lua's item set name, "" for none
-FG.SET = 19
 local SET = FG.SET
 
 -- Each set gets a row of its own, so a paladin's three Justice sets don't

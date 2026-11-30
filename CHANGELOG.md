@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.20.1
+- The addon's files are in Core, Data and UI folders now. Nothing changes in game.
+
 ## 0.20.0
 - A Changes tab next to Upgrade finder lists what each Forever build and each hotfix did to the list, newest first. Build 1.60.1.71091 shows Grovekeeper Gauntlets going from 21 to 15 Strength and 14 to 18 Stamina, for one. Each row names the build that was live and whether a hotfix, a new build or your own Scan server found it.
 - Upgrades for my set under Only keeps the changes that beat your gear in the set the Upgrade finder shows, and the Gain column says by how much. On my wishlist and What I wear work the same way for your stars and the gear you have on.

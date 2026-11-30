@@ -82,6 +82,8 @@ local LONG = {
 -- Items.lua fields past the first fifteen. SPEED holds the skill on a recipe.
 D.SPEED, D.LOCK, D.TIER, D.SPEC, D.BIND = 16, 17, 18, 20, 23
 D.SOURCE, D.SOURCE_TEXT, D.SOURCE_ICON, D.SOURCE_ITEM, D.FROM = 24, 25, 26, 27, "from"
+-- the item set name, "" for none
+FG.SET = 19
 local SPEC, BIND, SOURCE, SOURCE_TEXT = D.SPEC, D.BIND, D.SOURCE, D.SOURCE_TEXT
 -- the chip of each binding worth one, by the game's number for it. Never
 -- binding, on use and quest items get none.
