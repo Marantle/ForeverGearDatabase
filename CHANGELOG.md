@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.20.2
+- Forever build 1.60.1.71309 changed 306 items and took out 96 items.
+
 ## 0.20.1
 - The addon's files are in Core, Data and UI folders now. Nothing changes in game.
 
