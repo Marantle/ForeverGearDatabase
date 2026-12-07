@@ -507,39 +507,40 @@ function FG.SetGains(items, out)
 end
 
 -- Fills every slot of a plan with its best piece, then each piece with its
--- best enchant. Twice over, since a set bonus or a cap moves what the best
--- is once other slots change. It starts over from the gear on each time, so
--- a piece the filters hide now leaves an earlier fill. Something in the off
--- hand stays, so a tank keeps the shield the weights know nothing of.
+-- best enchant, over and over until a round changes nothing. A set bonus or
+-- a cap moves what the best is once other slots change, so with a Def cap
+-- two rounds left plenty of upgrades in the list. Every swap is a real gain
+-- so it settles. The round limit is there for an enchant a swap drops.
+-- It starts over from the gear on each time, so a piece the filters hide
+-- now leaves an earlier fill. Something in the off hand stays, so a tank
+-- keeps the shield the weights know nothing of.
 local pool = {}
-local function fillBest()
-    if not next(FG.Set().weights) then
-        return
-    end
-    local keepOff = startPlan()[OFF] ~= nil
-    -- the filters don't change while it fills, the worn pieces do
-    candidates(pool, true)
-    for _ = 1, 2 do
-        for i in ipairs(slots) do
-            prepare()
-            local best, most = nil, UPGRADE
-            for _, item in ipairs(pool) do
-                local invs = not wornIds[item[1]]
-                    and tContains(FITS[item[5]], i)
-                    and not (keepOff and item[5] == "Two-Hand")
-                    and invsFor(i, item)
-                local gain = invs and SC.Gain(item, invs)
-                if gain and gain > most then
-                    best, most = item, gain
-                end
-            end
-            if best then
-                putInPlan(i, best)
+local function fillPieces(keepOff)
+    local changed = false
+    for i in ipairs(slots) do
+        prepare()
+        local best, most = nil, UPGRADE
+        for _, item in ipairs(pool) do
+            local invs = not wornIds[item[1]]
+                and tContains(FITS[item[5]], i)
+                and not (keepOff and item[5] == "Two-Hand")
+                and invsFor(i, item)
+            local gain = invs and SC.Gain(item, invs)
+            if gain and gain > most then
+                best, most = item, gain
             end
         end
+        if best then
+            putInPlan(i, best)
+            changed = true
+        end
     end
-    local plan = FG.Set().worn
-    for inv, entry in SC.pieces(plan) do
+    return changed
+end
+
+local function fillEnchants()
+    local changed = false
+    for inv, entry in SC.pieces(FG.Set().worn) do
         prepare()
         local best, most = nil, UPGRADE
         for _, e in ipairs(SC.EnchantsFor(inv, entry[1]) or {}) do
@@ -550,6 +551,23 @@ local function fillBest()
         end
         if best then
             entry[3] = best.id
+            changed = true
+        end
+    end
+    return changed
+end
+
+local function fillBest()
+    if not next(FG.Set().weights) then
+        return
+    end
+    local keepOff = startPlan()[OFF] ~= nil
+    -- the filters don't change while it fills, the worn pieces do
+    candidates(pool, true)
+    for _ = 1, 10 do
+        local pieces = fillPieces(keepOff)
+        if not fillEnchants() and not pieces then
+            return
         end
     end
 end

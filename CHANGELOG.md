@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.21.1
+- Forever build 1.60.1.71309 added 96 items.
+
+## 0.21.0
+- Fill best in slot keeps going until no slot has an upgrade left. Before, it stopped after two rounds, so with a cap like Def 440 the list still showed green gains under the planned piece in most slots.
+- The enchant list drops the ten leg enchants from the [PH] Arcane Amalgamation items. Those items aren't in the game.
+
 ## 0.20.2
 - Forever build 1.60.1.71309 changed 306 items and took out 96 items.
 
