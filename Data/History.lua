@@ -1480,5 +1480,10 @@ FG.HISTORY = {
     { 1796925495, 278459, 1, 2, "", "Direclaw Greaves", 4 },
     { 1796933597, 278502, 1, 2, "", "Stillwind's Bindings", 4 },
     { 1796936055, 279482, 1, 2, "", "Mantle of Malignant Ascension", 4 },
+    { 1796941277, 278411, 1, 2, "", "Legplates of Predatory Instinct", 4 },
+    { 1796941277, 280211, 1, 2, "", "Bracers of Borrowed Power", 4 },
+    { 1796945293, 280207, 1, 2, "", "Amalgamation Splitter", 4 },
+    { 1796949854, 280205, 1, 2, "", "Cloak of Wild Majesty", 4 },
+    { 1796973617, 278488, 1, 2, "", "Thaloruun, Crown of the Wild King", 4 },
 }
 -- stylua: ignore end
