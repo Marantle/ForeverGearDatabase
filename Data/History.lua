@@ -1485,5 +1485,7 @@ FG.HISTORY = {
     { 1796945293, 280207, 1, 2, "", "Amalgamation Splitter", 4 },
     { 1796949854, 280205, 1, 2, "", "Cloak of Wild Majesty", 4 },
     { 1796973617, 278488, 1, 2, "", "Thaloruun, Crown of the Wild King", 4 },
+    { 1797065895, 280208, 1, 2, "", "废王护腕", 4 },
+    { 1797065895, 280212, 1, 2, "", "陨落野心指环", 4 },
 }
 -- stylua: ignore end
