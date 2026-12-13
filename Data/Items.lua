@@ -7193,6 +7193,7 @@ FG.ITEMS = {
     { 278549, "Bracers of Royal Authority", 4, 1, "Wrist", "Plate", 60, 65, "+22 Str +10 Sta +5 Spi", nil, nil, "", true, 3, "", 0, 0, "", "", "", 1796860875, false, 1 },
     { 16943, "Bracers of Ten Storms", 4, 3, "Wrist", "Mail", 60, 76, "+16 Int +9 Spi +13 Sta +6 Mp5", nil, "211 Armor, +16 Intellect, +9 Spirit, +13 Stamina, +6 Mana every 5 sec", "The Ten Storms t2 shaman", true, 64, "", 0, 64, "t2", "The Ten Storms", "", 0, false, 1 },
     { 21594, "Bracers of the Fallen Son", 4, 3, "Wrist", "Leather", 60, 88, "+15 Int +10 Sta +27 SP +1% Hit", nil, "111 Armor, +15 Intellect, +10 Stamina, +27 Spell Power, +1% Hit", "", false, 1103, "", 0, 0, "", "", "", 0, false, 1 },
+    { 280208, "Bracers of the Unmade King", 4, 1, "Wrist", "Cloth", 60, 65, "+14 Sta +11 Int +13 SP +3 Pen", nil, nil, "", true, 1503, "", 0, 0, "", "", "", 1797065895, false, 1 },
     { 22761, "Bramblewood Belt", 3, 3, "Waist", "Leather", 60, 70, "+14 Sta +15 NatureRes", nil, "108 Armor, +15 Nature Resistance, +14 Stamina", "", false, 1103, "", 0, 0, "", "", "", 0, false, 2, "crafted", "Leatherworking", 136247 },
     { 22760, "Bramblewood Boots", 3, 3, "Feet", "Leather", 60, 70, "+12 Sta +25 NatureRes", nil, "132 Armor, +25 Nature Resistance, +12 Stamina", "", false, 1103, "", 0, 0, "", "", "", 0, false, 2, "crafted", "Leatherworking", 136247 },
     { 22759, "Bramblewood Helm", 3, 3, "Head", "Leather", 60, 70, "+20 Sta +30 NatureRes", nil, "156 Armor, +30 Nature Resistance, +20 Stamina", "", false, 1103, "", 0, 0, "", "", "", 0, false, 2, "crafted", "Leatherworking", 136247 },
@@ -9175,7 +9176,6 @@ FG.ITEMS = {
     { 19900, "Zulian Stone Axe", 3, 3, "Two-Hand", "Axe", 60, 68, "+22 Int +44 AP +44 RAP +1% Crit", nil, "131 - 197 Damage, Speed 2.80, +22 Intellect, +44 Attack Power, +44 Ranged Attack Power, +1% Crit", "weapon", true, 71, "", 2800, 0, "", "", "", 0, false, 1 },
     { 19907, "Zulian Tigerhide Cloak", 3, 3, "Back", "Cloth", 60, 68, "+13 Agi +10 Sta +1% Hit", nil, "48 Armor, +13 Agility, +10 Stamina, +1% Hit", "", true, 1503, "", 0, 0, "", "", "", 0, false, 1 },
     { 273878, "[DNT] Crafted Tier Piece Placeholder", 4, 1, "Head", "Cloth", 60, 61, "", nil, nil, "", false, 1503, "", 0, 0, "", "", "", 0, false, 2 },
-    { 280208, "废王护腕", 4, 1, "Wrist", "Cloth", 60, 65, "+14 Sta +11 Int +13 SP +3 Pen", nil, nil, "", true, 1503, "", 0, 0, "", "", "", 1797065895, true, 1 },
     { 280212, "陨落野心指环", 4, 1, "Finger", "Jewelry", 60, 65, "+15 Str +13 Agi +1.5% Hit", nil, nil, "", true, 1503, "", 0, 0, "", "", "", 1797065895, true, 1 },
     { 17802, "Thunderfury, Blessed Blade of the Windseeker DEPRECATED", 5, 3, "Main Hand", "Sword", 100, 80, "+5 Agi +8 Sta +8 FireRes +9 NatureRes", nil, "82 - 153 Damage, Speed 1.90, +16 - 30 extra damage, +8 Fire Resistance, +9 Nature Resistance, +5 Agility, +8 Stamina", "weapon", false, 399, "", 1900, 0, "", "", "", 0, false, 1 },
 }

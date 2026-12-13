@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.21.6
+- Forever build 1.60.1.71346 changed 1 item.
+
 ## 0.21.5
 - Forever build 1.60.1.71346 added 98 items.
 
