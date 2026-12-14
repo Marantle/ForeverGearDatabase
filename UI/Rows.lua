@@ -116,6 +116,20 @@ local function showTooltip(self)
             true
         )
     end
+    local probed = self.item[4] == FG.PROBED and ForeverGearDBSettings.probed[self.item[1]]
+    if probed then
+        local r, g, b = unpack(STATUS[FG.PROBED][2])
+        GameTooltip:AddLine(" ")
+        GameTooltip:AddLine(
+            ("The probe found this item on %s. The game files have no stats for it yet."):format(
+                date("%d %b %H:%M", probed[1])
+            ),
+            r,
+            g,
+            b,
+            true
+        )
+    end
     -- after a scan the was holds the list's old numbers, not Era's
     if self.item[4] == FG.SERVER then
         local read = ForeverGearDBSettings.learned[self.item[1]]

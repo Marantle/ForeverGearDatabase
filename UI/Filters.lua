@@ -111,7 +111,7 @@ function COLUMN:group(text, values, key, labels, counts, colors)
     return self:chipGroup(text, entries, counts)
 end
 
--- The Binds, PvP and Reputation chips both gear pages share, with counts
+-- The Binds, PvP, Reputation and Raid tiers chips both gear pages share, with counts
 -- from D.counts.gear
 function COLUMN:gearChips(counts)
     local D = FG.D
@@ -119,6 +119,7 @@ function COLUMN:gearChips(counts)
     self:group("PvP", D.PVP_KINDS, "pvp", D.PVP_LABELS, counts.pvp)
     self:chipGroup(nil, { self:entry("Up to my rank", nil, nil, "myRank") })
     self:group("Reputation", D.REP_KINDS, "rep", D.REP_LABELS, counts.rep)
+    self:group("Raid tiers", D.RAID_TIER_KINDS, "raidTier", D.RAID_TIER_LABELS, counts.raidTier)
 end
 
 -- Each chip shows its count again, by its key, and the group lays out again

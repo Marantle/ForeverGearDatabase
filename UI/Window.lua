@@ -49,7 +49,8 @@ local CLASSES = { "Any", "Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Sha
 local filter = { mode = "gear" }
 local function resetFilter()
     filter.q = { true, true, true, true, true }
-    filter.st = { true, true, true, true }
+    -- Hidden starts off
+    filter.st = { true, true, true, true, false, true }
     filter.prof = {}
     filter.spec = {}
     filter.kinds = {}
@@ -68,6 +69,7 @@ local function resetFilter()
     filter.pvp = {}
     filter.myRank = nil
     filter.rep = {}
+    filter.raidTier = {}
     filter.source = {}
     filter.minIlvl = nil
     filter.maxIlvl = nil
@@ -229,7 +231,9 @@ local function columnTop(p, mode, low, high)
     p:chipGroup("Quality", quality, c.q)
     local status = {}
     for s, info in ipairs(STATUS) do
-        status[#status + 1] = p:entry(info[1], c.st[s] or 0, "st", s)
+        if s ~= FG.PROBED or FG.Dev() then
+            status[#status + 1] = p:entry(info[1], c.st[s] or 0, "st", s)
+        end
     end
     p:chipGroup("Status", status, c.st)
     wishChips[mode] = p:chipGroup(nil, { p:entry(WISH, 0, nil, "wish") })[1]
@@ -403,11 +407,38 @@ end
 local shown = S.text(listFrame, 11, C.muted)
 shown:SetPoint("BOTTOMLEFT", 24, 13)
 -- set further down with the crawl it shares a timer with
-local toggleScan
+local toggleScan, toggleProbe
 local scanButton = S.button(listFrame, "Scan server", function()
     toggleScan()
 end)
 scanButton:SetPoint("BOTTOMRIGHT", -16, 5)
+S.tip(
+    scanButton,
+    "Scan server",
+    "Reads every item in the open list from the server and marks the ones that changed.",
+    "Click again to stop."
+)
+local probeButton = S.button(listFrame, "Probe", function()
+    toggleProbe()
+end)
+probeButton:SetPoint("RIGHT", scanButton, "LEFT", -8, 0)
+S.tip(
+    probeButton,
+    "Probe",
+    "Asks the server about item ids the list doesn't have, to find items that aren't out yet.",
+    "Click again to stop. The next probe goes on from there."
+)
+local resetButton = S.button(listFrame, "Reset probe", function()
+    FG.ResetProbe()
+    FG.Print("the next probe starts from the first id.")
+end)
+resetButton:SetPoint("RIGHT", probeButton, "LEFT", -8, 0)
+S.tip(
+    resetButton,
+    "Reset probe",
+    "Makes the next probe start from the first id. A running probe stops.",
+    "The items it found stay in the list."
+)
 -- what the list shows right now, for the gallery
 local listed = {}
 -- the window steps aside so the shot is only tooltips, and comes back after
@@ -419,7 +450,12 @@ local tipsButton = S.button(listFrame, "Tooltips", function()
         end)
     end
 end)
-tipsButton:SetPoint("RIGHT", scanButton, "LEFT", -8, 0)
+S.tip(
+    tipsButton,
+    "Tooltips",
+    "Shows the game tooltip of each item in the list side by side, good for screenshots.",
+    "Set your filters first. Press Escape to come back."
+)
 local hint = S.text(listFrame, 11, C.muted)
 hint:SetPoint("RIGHT", tipsButton, "LEFT", -16, 0)
 hint:SetText("Shift click links it in chat, ctrl click tries it on")
@@ -436,9 +472,14 @@ progress:Hide()
 local scanText = S.text(listFrame, 11, C.muted)
 scanText:SetPoint("RIGHT", progress, "LEFT", -10, 0)
 
+-- the scan and the probe share the bar, one runs at a time
+local function showProgress(run, word)
+    progress.fill:SetWidth(math.max(0.1, progress:GetWidth() * run.asked / run.total))
+    scanText:SetText(("%d/%d, %d %s"):format(run.answered, run.total, run.found, word))
+end
+
 function showScan()
-    progress.fill:SetWidth(math.max(0.1, progress:GetWidth() * scan.asked / scan.total))
-    scanText:SetText(("%d/%d, %d new"):format(scan.answered, scan.total, scan.found))
+    showProgress(scan, "new")
 end
 local empty = S.text(listFrame, 12, C.muted)
 empty:SetPoint("TOP", list.box, "TOP", 0, -60)
@@ -507,7 +548,7 @@ end
 local MATCHES = { gear = gearMatches, recipe = recipeMatches, consumable = consumableMatches }
 
 local function matches(item)
-    if modeOf(item) ~= filter.mode or not filter.q[item[3]] or not filter.st[item[4]] then
+    if modeOf(item) ~= filter.mode or not filter.q[D.chipQuality(item)] or not filter.st[item[4]] then
         return false
     end
     if item[7] < filter.minReq or item[7] > filter.maxReq or myLevel and item[7] > myLevel then
@@ -528,7 +569,7 @@ local BLANK = { [SPEED] = 0, [SEEN] = 0, [FROM] = "" }
 local blank
 
 local function compare(a, b)
-    -- only New from server rows have a seen day
+    -- only New from server rows and the probe's finds have a seen day
     local av, bv = a[filter.sort] or 0, b[filter.sort] or 0
     if av == bv then
         return a[2] < b[2]
@@ -750,11 +791,12 @@ function toggleScan()
         finishScan()
         return
     end
+    FG.StopProbe()
     local mode = filter.mode
     FG.AskAgain()
-    -- the quest greens are the game's own reads already
+    -- the quest greens and the probe's finds are the game's own reads already
     fill(function(item)
-        return modeOf(item) == mode and not item.quest
+        return modeOf(item) == mode and not item.quest and item[4] ~= FG.PROBED
     end)
     local found = 0
     for _, item in ipairs(queue) do
@@ -775,6 +817,49 @@ function toggleScan()
     progress:Show()
     showScan()
     start()
+end
+
+-- the gear the probe found joins the counts, the chips and the list
+function FG.OnProbed()
+    restatus()
+    FG.FinderChanged(true)
+end
+
+local function probeDone(run, quiet)
+    progress:Hide()
+    probeButton:Set("Probe")
+    scanText:SetText(("%d found"):format(run.found))
+    local text = ("the probe asked about %d items from id %d on. The server has %d of them, %d not found before."):format(
+        run.asked,
+        run.from,
+        run.found,
+        run.new
+    )
+    if quiet then
+        text = text .. " It stopped because the server didn't answer for 10 seconds."
+    end
+    if run.all then
+        text = text .. " That was the last of the list, so the next probe starts from the first id again."
+    else
+        text = text .. (" The next probe goes on from id %d."):format(ForeverGearDBSettings.probedTo + 1)
+    end
+    FG.Print(text)
+end
+
+function toggleProbe()
+    if FG.Probing() then
+        FG.StopProbe()
+        return
+    end
+    if scan then
+        finishScan()
+    end
+    probeButton:Set("Stop probe")
+    hint:Hide()
+    progress:Show()
+    FG.Probe(function(run)
+        showProgress(run, "found")
+    end, probeDone)
 end
 
 -- Drops and quests come in after the list is up, so the rows that got a
@@ -801,6 +886,10 @@ for i = 2, 3 do
 end
 
 win:SetScript("OnShow", function()
+    -- the probe is for the dev addon's owner only
+    probeButton:SetShown(FG.Dev())
+    resetButton:SetShown(FG.Dev())
+    tipsButton:SetPoint("RIGHT", FG.Dev() and resetButton or scanButton, "LEFT", -8, 0)
     refresh()
     pages[3].Count()
     showPage(shownPage)
@@ -817,6 +906,7 @@ win:SetScript("OnHide", function()
     if scan then
         finishScan()
     end
+    FG.StopProbe()
     stop()
     FG.WatchRefusals(false)
 end)

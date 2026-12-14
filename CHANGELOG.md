@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.23.0
+- Forever T1 has 102 more items, 382 in all. The new ones are loose pieces, no new sets. One of them is the legendary staff Taldramir, the Whispering Wood.
+- The Rows slider in the Upgrade finder now works on every slot. Before, a slot with its best piece on always showed 5 rows. All rows also lists the pieces that aren't upgrades, below the ones that are.
+- Caster weapons show their spell power or healing without a scan. Celestial Stave has its +46 spell power now, for one. A few seals, runes and other pieces got their resistances, spell penetration or spell damage the same way.
+- A scan no longer marks those items New from server. An item that was hidden and came back loses the mark once the list has it.
+- Scan server and Tooltips at the bottom of the list say what they do when you point at them.
+
+## 0.22.0
+- The new Forever raids are in the list: 280 epics the server already has but the game files don't, all 18 class sets among them. Treat it as a first take, since the drops and the exact list can still change.
+- A new Raid tiers filter on the list and in the Upgrade finder has two chips. Forever T1 shows only that gear and Everything else hides it.
+- The tier pieces know their set and class, so the Set chip, the class picker and Made for this class only work on them. Their Seen day is when the server first had them.
+- Tooltips shows two rows a page, not three, and the tooltips grow up to twice their size to fill the screen height. The small print reads much better in a screenshot.
+
 ## 0.21.6
 - Forever build 1.60.1.71346 changed 1 item.
 

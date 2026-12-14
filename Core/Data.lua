@@ -19,6 +19,7 @@ D.STATUS = {
     { "Old", C.chip, C.muted },
     { "New from server", { 0.353, 0.663, 1 }, C.dark },
     { "Hidden", D.RED, C.dark },
+    { "Found by probe", { 0.765, 0.525, 1 }, C.dark },
 }
 D.STATS = {
     "Sta",
@@ -84,6 +85,42 @@ D.SPEED, D.LOCK, D.TIER, D.SPEC, D.BIND = 16, 17, 18, 20, 23
 D.SOURCE, D.SOURCE_TEXT, D.SOURCE_ICON, D.SOURCE_ITEM, D.FROM = 24, 25, 26, 27, "from"
 -- the item set name, "" for none
 FG.SET = 19
+
+-- Rows that stand in for items the game files don't have yet, like the
+-- raid tiers and the probe's finds, join the list until Items.lua has them.
+function D.addMissing(rows)
+    local want = {}
+    for _, row in ipairs(rows) do
+        want[row[1]] = row
+    end
+    for _, item in ipairs(ITEMS) do
+        want[item[1]] = nil
+    end
+    for _, row in ipairs(rows) do
+        if want[row[1]] then
+            ITEMS[#ITEMS + 1] = row
+        end
+    end
+end
+
+-- the raid tier of an item by id, so it stays once Items.lua has the item
+local RAID_TIER = {}
+D.RAID_TIER_KINDS = {}
+D.RAID_TIER_LABELS = { ft1 = "Forever T1", none = "Everything else" }
+for tier, rows in pairs(FG.RAID_TIERS) do
+    D.RAID_TIER_KINDS[#D.RAID_TIER_KINDS + 1] = tier
+    for _, row in ipairs(rows) do
+        RAID_TIER[row[1]] = tier
+    end
+    D.addMissing(rows)
+end
+table.sort(D.RAID_TIER_KINDS)
+D.RAID_TIER_KINDS[#D.RAID_TIER_KINDS + 1] = "none"
+FG.RAID_TIERS = nil
+
+function D.raidTierOf(item)
+    return RAID_TIER[item[1]] or "none"
+end
 local SPEC, BIND, SOURCE, SOURCE_TEXT = D.SPEC, D.BIND, D.SOURCE, D.SOURCE_TEXT
 -- the chip of each binding worth one, by the game's number for it. Never
 -- binding, on use and quest items get none.
@@ -330,6 +367,7 @@ function D.gearFlags(f, any)
     any.pvp = next(f.pvp) and f.pvp
     any.rank = f.myRank and D.myPvpRank()
     any.rep = next(f.rep) ~= nil
+    any.raidTier = next(f.raidTier) ~= nil
     return any
 end
 
@@ -338,6 +376,9 @@ function D.gearPasses(item, f, any)
         return false
     end
     if (any.pvp or any.rank) and not D.pvpPasses(item, any.pvp, any.rank) then
+        return false
+    end
+    if any.raidTier and not f.raidTier[D.raidTierOf(item)] then
         return false
     end
     return not (any.rep and not f.rep[D.repKind(item)])
@@ -351,6 +392,7 @@ D.counts = {
         q = {},
         st = {},
         tier = {},
+        raidTier = {},
         bind = {},
         pvp = {},
         rep = {},
@@ -520,18 +562,28 @@ end
 -- picker entries that stand for several slots or types
 D.ONE_HAND, D.MELEE, D.RANGED = "One-Hand or Main Hand", "Melee weapon", "Ranged weapon"
 
+-- The gear chips start at Uncommon, so a white piece from the probe goes
+-- under that chip.
+function D.chipQuality(item)
+    if item[3] == 1 and modeOf(item) == "gear" then
+        return 2
+    end
+    return item[3]
+end
+
 -- an item's search index and its share of the counts, returns its mode's
 local function countItem(item)
     D.indexItem(item)
     D.byId[item[1]] = item
     local c = D.counts[modeOf(item)]
     c.all = c.all + 1
-    add(c.q, item[3])
+    add(c.q, D.chipQuality(item))
     return c
 end
 
 local function countGear(c, item)
     add(c.tier, item[D.TIER])
+    add(c.raidTier, D.raidTierOf(item))
     add(c.bind, item[BIND])
     add(c.rep, D.repKind(item))
     local armor = D.armorOf(item)
@@ -542,13 +594,37 @@ local function countGear(c, item)
     c.lock = c.lock + (item[D.LOCK] > 0 and 1 or 0)
 end
 
--- A gear row that came in after the first open, like a green quest reward.
--- Every slot and type it can have is in the pickers already.
+-- an item's counts for its own mode, with pick(list, value) handed each
+-- picker value it brings
+local function countByMode(c, item, pick)
+    if c.kind then
+        add(c.kind, item[5])
+        pick(D.KINDS, item[5])
+    elseif c.prof then
+        add(c.prof, item[5])
+        pick(D.PROFESSIONS, item[5])
+        if item[SPEC] ~= "" then
+            add(c.spec, item[SPEC])
+            pick(D.SPECS, item[SPEC])
+            SPEC_OF[item[SPEC]] = item[5]
+        end
+    else
+        countGear(c, item)
+        pick(D.SLOTS, item[5])
+        pick(D.TYPES, item[6])
+    end
+end
+
+local function nop() end
+
+-- A row that came in after the first open, like a green quest reward or a
+-- recipe the probe found. Every slot, type and profession it can have is in
+-- the pickers already.
 function FG.AddRow(item)
     ITEMS[#ITEMS + 1] = item
     local c = countItem(item)
     add(c.st, item[4])
-    countGear(c, item)
+    countByMode(c, item, nop)
 end
 
 -- every count and picker list, and the search index, once per session
@@ -563,23 +639,7 @@ function D.countItems()
     end
     local SLOTS, TYPES, SPECS = D.SLOTS, D.TYPES, D.SPECS
     for _, item in ipairs(ITEMS) do
-        local c = countItem(item)
-        if c.kind then
-            add(c.kind, item[5])
-            addOnce(D.KINDS, item[5])
-        elseif c.prof then
-            add(c.prof, item[5])
-            addOnce(D.PROFESSIONS, item[5])
-            if item[SPEC] ~= "" then
-                add(c.spec, item[SPEC])
-                addOnce(SPECS, item[SPEC])
-                SPEC_OF[item[SPEC]] = item[5]
-            end
-        else
-            countGear(c, item)
-            addOnce(SLOTS, item[5])
-            addOnce(TYPES, item[6])
-        end
+        countByMode(countItem(item), item, addOnce)
     end
     table.sort(SLOTS)
     table.sort(TYPES)

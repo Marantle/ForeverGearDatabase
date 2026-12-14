@@ -1,6 +1,6 @@
 local ADDON, FG = ...
 
-FG.VERSION = "0.21.6"
+FG.VERSION = "0.23.0"
 
 local DEFAULTS = {
     minimap = true,
@@ -75,6 +75,7 @@ f:SetScript("OnEvent", function(self, event, ...)
         ForeverGearDBSettings.learned = ForeverGearDBSettings.learned or {}
         ForeverGearDBSettings.missing = ForeverGearDBSettings.missing or {}
         ForeverGearDBSettings.log = ForeverGearDBSettings.log or {}
+        ForeverGearDBSettings.probed = ForeverGearDBSettings.probed or {}
         local wish = ForeverGearDBSettings.wish or {}
         ForeverGearDBSettings.wish = wish
         ForeverGearDBSettings.sets = ForeverGearDBSettings.sets or {}
@@ -94,6 +95,10 @@ f:SetScript("OnEvent", function(self, event, ...)
         FG.ApplyLearned()
         self:UnregisterEvent("ADDON_LOADED")
     elseif event == "PLAYER_LOGIN" then
+        -- the dev addon loads after this one, so its check waits for login
+        if FG.Dev() then
+            FG.ApplyProbed()
+        end
         -- the key row only finds its binding once Bindings.xml is read
         local index = C_KeyBindings.GetBindingIndex("FOREVERGEARDB_TOGGLE")
         if index then

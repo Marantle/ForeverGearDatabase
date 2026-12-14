@@ -272,6 +272,7 @@ local function freshFilter()
         bind = {},
         pvp = {},
         rep = {},
+        raidTier = {},
         -- Forever has no raids open yet, so raid gear starts left out
         raid = {},
         off = { Shield = true, ["Held In Off-hand"] = true, Weapon = true },
@@ -1464,8 +1465,6 @@ function FG.BuildFinder(win)
         end
 
         local found, sourcesSeen = {}, nil
-        -- the best pieces that aren't upgrades, at most FILL, best first
-        local FILL, others = 5, {}
         local function byGain(a, b)
             return a.gain > b.gain
         end
@@ -1500,16 +1499,6 @@ function FG.BuildFinder(win)
                 wipe(topGains[i])
             end
         end
-        local function keepBest(best, item)
-            local at = #best + 1
-            while at > 1 and best[at - 1].gain < item.gain do
-                at = at - 1
-            end
-            if at <= FILL then
-                table.insert(best, at, item)
-                best[FILL + 1] = nil
-            end
-        end
         function refresh(keep)
             -- the window closed on this page leaves the page shown
             if not page:IsVisible() then
@@ -1525,7 +1514,6 @@ function FG.BuildFinder(win)
             prepare()
             serial, weights = serial + 1, w
             wipe(found)
-            wipe(others)
             -- the piece a slot compares against holds its own place in the
             -- top 3, so only better ones and the next best get named
             local gear = comparedGear()
@@ -1547,23 +1535,13 @@ function FG.BuildFinder(win)
                     end
                     if i == picked and invs then
                         item.gain, item.vs = gain, invs
-                        if gain >= UPGRADE then
-                            found[#found + 1] = item
-                        else
-                            keepBest(others, item)
-                        end
+                        found[#found + 1] = item
                     end
                 end
             end
             saveTop(set)
-            -- with few upgrades the next best fill up the list, so a slot
-            -- that has its best piece still shows what else there is
-            for _, item in ipairs(others) do
-                if #found >= FILL then
-                    break
-                end
-                found[#found + 1] = item
-            end
+            -- the next best count as rows too, so a slot that has its best
+            -- piece still shows what else there is
             if f.rows and #found > f.rows then
                 table.sort(found, byGain)
                 for n = #found, f.rows + 1, -1 do

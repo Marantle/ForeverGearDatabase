@@ -55,8 +55,11 @@ end
 
 -- A page is up to COLUMNS columns of ROWS blocks, and a block is one set's
 -- tooltips side by side, no more than PER_ROW of them.
-local PER_ROW, ROWS, COLUMNS = 6, 3, 5
+local PER_ROW, ROWS, COLUMNS = 6, 2, 5
 local MAX = PER_ROW * ROWS * COLUMNS
+-- Tooltips may grow past their normal size up to this, so the small print
+-- stays readable in a screenshot.
+local GROW = 2
 local GAP, COLUMN_GAP, EDGE, FOOT = 8, 24, 24, 64
 
 local gallery = CreateFrame("Frame", "ForeverGearDBGallery", UIParent)
@@ -128,7 +131,7 @@ local function cut(at)
     return n
 end
 
--- The whole page shrinks so ROWS of its tallest tooltip fit the height.
+-- The whole page scales so ROWS of its tallest tooltip fit the height.
 -- Blocks run down a column and then on into the next one to the right. A
 -- column that runs off the right edge waits for the next page.
 local function layout()
@@ -242,7 +245,7 @@ function FG.ShowGallery(items, onClose)
     end
     table.sort(list, before)
     wipe(starts)
-    back, scale = onClose, 1
+    back, scale = onClose, GROW
     gallery:Show()
     showPage(1)
 end

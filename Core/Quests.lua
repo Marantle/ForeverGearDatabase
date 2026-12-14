@@ -18,76 +18,7 @@ function FG.QuestsInstalled()
     return LibQuestieDB ~= nil and LibQuestieDB.RequireContract(CONTRACT)
 end
 
--- the slot and type names Items.lua uses, by the game's equip slot and
--- item subclass. Bags, ammo and quivers stay out like in the list.
-local SLOT = {
-    INVTYPE_HEAD = "Head",
-    INVTYPE_NECK = "Neck",
-    INVTYPE_SHOULDER = "Shoulder",
-    INVTYPE_BODY = "Shirt",
-    INVTYPE_CHEST = "Chest",
-    INVTYPE_ROBE = "Chest",
-    INVTYPE_WAIST = "Waist",
-    INVTYPE_LEGS = "Legs",
-    INVTYPE_FEET = "Feet",
-    INVTYPE_WRIST = "Wrist",
-    INVTYPE_HAND = "Hands",
-    INVTYPE_FINGER = "Finger",
-    INVTYPE_TRINKET = "Trinket",
-    INVTYPE_WEAPON = "One-Hand",
-    INVTYPE_SHIELD = "Shield",
-    INVTYPE_RANGED = "Ranged",
-    INVTYPE_RANGEDRIGHT = "Ranged",
-    INVTYPE_CLOAK = "Back",
-    INVTYPE_2HWEAPON = "Two-Hand",
-    INVTYPE_TABARD = "Tabard",
-    INVTYPE_WEAPONMAINHAND = "Main Hand",
-    INVTYPE_WEAPONOFFHAND = "Off Hand",
-    INVTYPE_HOLDABLE = "Held In Off-hand",
-    INVTYPE_THROWN = "Thrown",
-    INVTYPE_RELIC = "Relic",
-}
-local WEAPON = {
-    [0] = "Axe",
-    [1] = "Axe",
-    [2] = "Bow",
-    [3] = "Gun",
-    [4] = "Mace",
-    [5] = "Mace",
-    [6] = "Polearm",
-    [7] = "Sword",
-    [8] = "Sword",
-    [10] = "Staff",
-    [13] = "Fist Weapon",
-    [15] = "Dagger",
-    [16] = "Thrown",
-    [18] = "Crossbow",
-    [19] = "Wand",
-    [20] = "Fishing Pole",
-}
-local ARMOR = {
-    [1] = "Cloth",
-    [2] = "Leather",
-    [3] = "Mail",
-    [4] = "Plate",
-    [6] = "Shield",
-    [7] = "Libram",
-    [8] = "Idol",
-    [9] = "Totem",
-    [10] = "Relic",
-    [11] = "Relic",
-}
-local JEWELRY = { Neck = true, Finger = true, Trinket = true }
 local WEAPON_CLASS, ARMOR_CLASS = 2, 4
--- every class wears cloth
-local ALL_CLASSES = FG.WIELD.Cloth
-
-local function kindOf(class, sub, slot)
-    if class == WEAPON_CLASS then
-        return WEAPON[sub] or "Weapon"
-    end
-    return ARMOR[sub] or JEWELRY[slot] and "Jewelry" or "Misc"
-end
 
 -- the highest level of the quests that give it
 local max = math.max
@@ -160,63 +91,6 @@ function FG.QuestRaid(id)
     end
 end
 
--- A weapon's speed in milliseconds, from the "Speed 2.60" right of its damage
--- line. GetItemStats doesn't have it. German writes 2,60.
-local function speedOf(id)
-    local data = C_TooltipInfo.GetItemByID(id)
-    for _, line in ipairs(data and data.lines or {}) do
-        local s, hundredths = (line.rightText or ""):match("(%d+)[%.,](%d%d)$")
-        if s then
-            return s * 1000 + hundredths * 10
-        end
-    end
-    return 0
-end
-
--- A row in Items.lua's shape from what the game knows of the item, nil when
--- it isn't a green piece of gear after all. Field 13 false keeps it out of
--- the learning crawl.
-local function rowOf(id)
-    local name, link, quality, level, req, _, _, _, equip, _, _, class, sub, bind = C_Item.GetItemInfo(id)
-    local slot = SLOT[equip]
-    if not link or quality ~= GREEN or not slot then
-        return
-    end
-    local stats = C_Item.GetItemStats(link) or {}
-    -- the finder takes a weapon's dps and the armor from these, by item id
-    FG.WEAPON_DPS[id] = stats.ITEM_MOD_DAMAGE_PER_SECOND_SHORT
-    FG.ARMOR[id] = stats.RESISTANCE0_NAME
-    local row = {
-        id,
-        name,
-        quality,
-        3,
-        slot,
-        kindOf(class, sub, slot),
-        req,
-        level,
-        FG.StatLine(link, stats),
-        nil,
-        nil,
-        "",
-        false,
-        -- the class mask, from the skill below
-        0,
-        "",
-        class == WEAPON_CLASS and speedOf(id) or 0,
-        0,
-        "",
-        "",
-        "",
-        0,
-        false,
-        bind or 0,
-    }
-    row.quest = true
-    row[14] = FG.WIELD[FG.D.skillOf(row)] or ALL_CLASSES
-    return row
-end
-
 -- Asks the game for the greens ten at a time, as the crawl does, and hands
 -- what came back to done in bunches. rewards holds each id's quests.
 local function readGreens(rewards, done)
@@ -242,8 +116,9 @@ local function readGreens(rewards, done)
                 return
             end
             Item:CreateFromItemID(id):ContinueOnItemLoad(function()
-                local row = rowOf(id)
+                local row = FG.GameRow(id, 3, GREEN)
                 if row then
+                    row.quest = true
                     note(id, rewards[id])
                     added[#added + 1] = row
                     if #added == 1 then

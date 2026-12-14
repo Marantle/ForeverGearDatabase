@@ -160,6 +160,20 @@ function S.button(parent, text, onClick, tall)
     return b
 end
 
+-- a tooltip above b, a white title and a wrapped line for each text
+function S.tip(b, title, ...)
+    local lines = { ... }
+    b:HookScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:AddLine(title, 1, 1, 1)
+        for _, line in ipairs(lines) do
+            GameTooltip:AddLine(line, nil, nil, nil, true)
+        end
+        GameTooltip:Show()
+    end)
+    b:HookScript("OnLeave", GameTooltip_Hide)
+end
+
 -- Lays chips out left to right and wraps them at width, hidden ones take no
 -- room. Returns the height used.
 function S.flow(chips, parent, x, y, width)

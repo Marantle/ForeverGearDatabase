@@ -100,7 +100,7 @@ local english = GetLocale():sub(1, 2) == "en"
 
 -- A recipe's skill rank and reputation from its tooltip. The first match is
 -- the recipe's own, the item it makes comes further down.
-local function recipeNeeds(id)
+function FG.RecipeNeeds(id)
     local data = C_TooltipInfo.GetItemByID(id)
     local skill, rep
     for _, line in ipairs(data and data.lines or {}) do
@@ -250,8 +250,10 @@ local function apply(item, e)
     end
     local found
     -- e[9] marks an item that came back after the server sent nothing for
-    -- it, and that is news even when the list had it right
-    if item[13] == true and not e[9] then
+    -- it. That is news even when the list had it right, until the list is
+    -- new enough to have the hotfix that brought it.
+    local back = e[9] and item[FG.HOTFIX] == 0
+    if item[13] == true and not back then
         if item[4] == 3 and moved then
             item[4] = 2
             local was = ("ilvl %d, req %d"):format(item[8], item[7])
@@ -259,7 +261,7 @@ local function apply(item, e)
         elseif item[4] == 3 and not same then
             item[4] = 2
         end
-    elseif (moved or not same or e[9]) and item[4] ~= FG.SERVER then
+    elseif (moved or not same or back) and item[4] ~= FG.SERVER then
         local was = {}
         if renamed then
             was[1] = item[2]
@@ -319,7 +321,8 @@ end
 function FG.ApplyLearned()
     local learned, missing = ForeverGearDBSettings.learned, ForeverGearDBSettings.missing
     for _, item in ipairs(FG.ITEMS) do
-        item.seen = item[FG.HOTFIX] ~= 0 and item[FG.HOTFIX] or nil
+        -- a raid tier row brings its own seen day
+        item.seen = item[FG.HOTFIX] ~= 0 and item[FG.HOTFIX] or item.seen
         local e = learned[item[1]]
         local from = item[13] == false and FG.BUILD or item[13]
         if e and (from == true or not newer(from, e[1])) then
@@ -424,7 +427,7 @@ function FG.Learn(item, done)
         end
         local e = { clientBuild(), name, quality, level, part == "consumable" and useText(item[1]) or pills(stats) }
         if part == "recipe" then
-            e[6], e[7] = recipeNeeds(item[1])
+            e[6], e[7] = FG.RecipeNeeds(item[1])
         end
         -- Field 8 is the day these values were first seen. Hotfixes keep the
         -- build number, so this is the only hint of when Forever changed one.
