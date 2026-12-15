@@ -136,7 +136,7 @@ build:SetText(("Game %s, ForeverGearDB %s on %s"):format(FG.ClientBuild(), FG.VE
 local page = CreateFrame("Frame", nil, win)
 page:SetPoint("TOPLEFT", 0, -45)
 page:SetPoint("BOTTOMRIGHT")
--- the item list, the Upgrade finder and the Changes page, by tab
+-- the item list, the Upgrade finder, the Changes and the News page, by tab
 local pages, shownPage = { page }, 1
 local tabs = {}
 local function showPage(which)
@@ -152,7 +152,7 @@ local function showPage(which)
         refreshList(true)
     end
 end
-for i, name in ipairs({ "Item database", "Upgrade finder", "Changes" }) do
+for i, name in ipairs({ "Item database", "Upgrade finder", "Changes", "News" }) do
     local b = S.chip(bar, function()
         showPage(i)
     end)
@@ -160,6 +160,10 @@ for i, name in ipairs({ "Item database", "Upgrade finder", "Changes" }) do
     b:SetPoint("LEFT", tabs[i - 1] or title, "RIGHT", i > 1 and 4 or 20, 0)
     tabs[i] = b
 end
+-- four tabs leave the build line little room, so it cuts off before them
+build:SetPoint("LEFT", tabs[#tabs], "RIGHT", 12, 0)
+build:SetJustifyH("RIGHT")
+build:SetWordWrap(false)
 
 -- Search row
 
@@ -322,7 +326,7 @@ local function buildFilters()
 
     p = FG.FilterColumn(sideScroll, getFilter, changed)
     panels.recipe = p
-    columnTop(p, "recipe", 1, 4)
+    columnTop(p, "recipe", 1, 5)
     local professions = {}
     for _, name in ipairs(D.PROFESSIONS) do
         professions[#professions + 1] = p:entry(name, counts.recipe.prof[name], "prof", name)
@@ -878,8 +882,8 @@ local function sourcesRead()
     FG.FinderChanged(true)
 end
 
-pages[2], pages[3] = FG.BuildFinder(win), FG.BuildChanges(win, tabs[3])
-for i = 2, 3 do
+pages[2], pages[3], pages[4] = FG.BuildFinder(win), FG.BuildChanges(win, tabs[3]), FG.BuildNews(win, tabs[4])
+for i = 2, 4 do
     pages[i]:SetPoint("TOPLEFT", 0, -45)
     pages[i]:SetPoint("BOTTOMRIGHT")
     pages[i]:Hide()
@@ -892,6 +896,7 @@ win:SetScript("OnShow", function()
     tipsButton:SetPoint("RIGHT", FG.Dev() and resetButton or scanButton, "LEFT", -8, 0)
     refresh()
     pages[3].Count()
+    pages[4].Count()
     showPage(shownPage)
     D.missing = not (FG.DropsInstalled() and FG.QuestsInstalled())
     FG.ReadDrops(sourcesRead)
@@ -927,4 +932,15 @@ end
 
 function FG.Toggle()
     win:SetShown(not win:IsShown())
+end
+
+-- at login, when items you have changed in an update
+function FG.ShowNews()
+    pages[4].ShowYours()
+    if win:IsShown() then
+        showPage(4)
+    else
+        shownPage = 4
+        win:Show()
+    end
 end

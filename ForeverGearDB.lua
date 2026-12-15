@@ -1,10 +1,11 @@
 local ADDON, FG = ...
 
-FG.VERSION = "0.23.1"
+FG.VERSION = "0.24.0"
 
 local DEFAULTS = {
     minimap = true,
     minimapAngle = 200,
+    newsPopup = true,
 }
 
 BINDING_HEADER_FOREVERGEARDB = "Forever Gear Database"
@@ -76,6 +77,7 @@ f:SetScript("OnEvent", function(self, event, ...)
         ForeverGearDBSettings.missing = ForeverGearDBSettings.missing or {}
         ForeverGearDBSettings.log = ForeverGearDBSettings.log or {}
         ForeverGearDBSettings.probed = ForeverGearDBSettings.probed or {}
+        ForeverGearDBSettings.news = ForeverGearDBSettings.news or {}
         local wish = ForeverGearDBSettings.wish or {}
         ForeverGearDBSettings.wish = wish
         ForeverGearDBSettings.sets = ForeverGearDBSettings.sets or {}
@@ -123,6 +125,25 @@ local minimap = Settings.RegisterProxySetting(
     end
 )
 Settings.CreateCheckbox(category, minimap, "Click it to open the list. Right click it for these settings.")
+
+local newsPopup = Settings.RegisterProxySetting(
+    category,
+    "FOREVERGEARDB_NEWS_POPUP",
+    Settings.VarType.Boolean,
+    "Open the News page at login",
+    DEFAULTS.newsPopup,
+    function()
+        return ForeverGearDBSettings.newsPopup
+    end,
+    function(on)
+        ForeverGearDBSettings.newsPopup = on
+    end
+)
+Settings.CreateCheckbox(
+    category,
+    newsPopup,
+    "Only after an update that changed items you wear or keep in your bags or bank."
+)
 Settings.RegisterAddOnCategory(category)
 
 SLASH_FOREVERGEARDB1 = "/fgdb"

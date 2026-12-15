@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.0
+- A new News tab lists every version of the addon with its day and its changelog. Pick a version to see the items it changed, the ones you have on top.
+- Your items at the top of News shows what changed since you last looked on items you wear or keep in your bags or bank.
+- After an update that changed items you have, the window opens on News by itself when you log in. Got it marks it all seen. The settings can turn this off.
+- A change on the Changes tab says on hover which version of the addon brought it.
+- Recipes has a Legendary chip now, for the six legendary recipes.
+
 ## 0.23.1
 - Forever build 1.60.1.71427 added 9 items, changed 4 items and took out 97 items.
 

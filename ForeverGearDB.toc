@@ -2,7 +2,7 @@
 ## Title: Forever Gear Database
 ## Notes: Lists the rare, epic and legendary gear, all profession recipes and consumables in WoW Forever, and what changed since Classic Era.
 ## IconTexture: Interface\Icons\INV_Sword_39
-## Version: 0.23.1
+## Version: 0.24.0
 ## Author: Rothirr
 ## X-Curse-Project-ID: 1798339
 ## SavedVariables: ForeverGearDBSettings
@@ -12,6 +12,7 @@ Data\Items.lua
 Data\Raid.lua
 Data\Probe.lua
 Data\History.lua
+Data\Releases.lua
 Data\Vendors.lua
 Data\Bonuses.lua
 UI\Skin.lua
@@ -25,6 +26,8 @@ Core\Data.lua
 Core\Score.lua
 Core\Sets.lua
 Core\Share.lua
+Core\ChangeList.lua
+Core\News.lua
 UI\Gallery.lua
 UI\Rows.lua
 UI\Filters.lua
@@ -32,5 +35,6 @@ UI\SetBar.lua
 UI\Help.lua
 UI\Finder.lua
 UI\Changes.lua
+UI\News.lua
 UI\Window.lua
 UI\Minimap.lua
