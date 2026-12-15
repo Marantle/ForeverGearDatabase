@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.23.1
+- Forever build 1.60.1.71427 added 9 items, changed 4 items and took out 97 items.
+
 ## 0.23.0
 - Forever T1 has 102 more items, 382 in all. The new ones are loose pieces, no new sets. One of them is the legendary staff Taldramir, the Whispering Wood.
 - The Rows slider in the Upgrade finder now works on every slot. Before, a slot with its best piece on always showed 5 rows. All rows also lists the pieces that aren't upgrades, below the ones that are.

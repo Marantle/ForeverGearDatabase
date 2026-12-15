@@ -1,6 +1,6 @@
 local ADDON, FG = ...
 
-FG.VERSION = "0.23.0"
+FG.VERSION = "0.23.1"
 
 local DEFAULTS = {
     minimap = true,
