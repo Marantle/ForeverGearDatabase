@@ -1918,5 +1918,10 @@ FG.HISTORY = {
     { 1797378382, 278967, 1, 2, "", "Kilt of Eternal Devotion", 4, "0.24.1" },
     { 1797382816, 278916, 1, 2, "", "Waistguard of Hidden Splendor", 4, "0.24.1" },
     { 1797383476, 278965, 1, 2, "", "Lover's Guile", 4, "0.24.1" },
+    { 1797391759, 278968, 1, 2, "", "Mantle of Desire", 4, "0.24.2" },
+    { 1797395779, 278944, 1, 2, "", "Waistguard of the Inexorable", 4, "0.24.2" },
+    { 1797403995, 278678, 1, 2, "", "Drazhuul, Harvester of Empires", 4, "0.24.2" },
+    { 1797403995, 278925, 1, 2, "", "Skullforged Pauldrons", 4, "0.24.2" },
+    { 1797403995, 278970, 1, 2, "", "Legwraps of Gathering Flame", 4, "0.24.2" },
 }
 -- stylua: ignore end
