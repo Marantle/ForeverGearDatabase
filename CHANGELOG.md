@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.24.1
+- Forever build 1.60.1.71427 added 32 items and changed 288 items.
+
 ## 0.24.0
 - A new News tab lists every version of the addon with its day and its changelog. Pick a version to see the items it changed, the ones you have on top.
 - Your items at the top of News shows what changed since you last looked on items you wear or keep in your bags or bank.
