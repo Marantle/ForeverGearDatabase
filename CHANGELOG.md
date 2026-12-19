@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.24.5
+- Forever build 1.60.1.71542 changed 1 item.
+
 ## 0.24.4
 - Forever build 1.60.1.71542 added 13 items and changed 407 items.
 
