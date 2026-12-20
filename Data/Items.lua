@@ -9214,6 +9214,7 @@ FG.ITEMS = {
     { 20691, "Windshear Cape", 4, 3, "Back", "Cloth", 60, 65, "+15 Agi +14 Sta +8 Str +7 Int", nil, "50 Armor, +15 Agility, +14 Stamina, +8 Strength, +7 Intellect", "", true, 1503, "", 0, 0, "", "", "", 0, false, 1 },
     { 19582, "Windtalker's Wristguards", 4, 3, "Wrist", "Mail", 60, 65, "+8 Int +7 Spi +8 Sta +38 AP", nil, "182 Armor, +8 Intellect, +7 Spirit, +8 Stamina, +38 Attack Power, +38 Ranged Attack Power", "", false, 71, "", 0, 0, "", "", "", 0, false, 1 },
     { 278616, "Winterhide Cinch", 4, 1, "Waist", "Leather", 60, 65, "+1% Crit +13 Str +14 Sta +13 Int +0.9% Expertise", nil, nil, "", true, 1103, "", 0, 0, "", "", "", 1796858659, false, 1 },
+    { 278989, "Worldbreaker Belt", 4, 1, "Waist", "Plate", 60, 72, "+27 Str +0.5% Crit +8 Sta +13 SP +8 Int", nil, nil, "", true, 3, "", 0, 0, "", "", "", 1797494309, false, 1 },
     { 278427, "Worldspine Maul", 4, 1, "Two-Hand", "Mace", 60, 70, "+32 Sta +22 Str +20 SP +1% Crit", nil, nil, "weapon", true, 1091, "", 3500, 0, "", "", "", 1796901676, false, 1 },
     { 21613, "Wormhide Boots", 4, 3, "Feet", "Leather", 60, 81, "+32 Agi +18 Str +13 Sta", nil, "163 Armor, +32 Agility, +18 Strength, +13 Stamina", "", false, 1103, "", 0, 0, "", "", "", 0, false, 1 },
     { 21614, "Wormhide Protector", 4, 3, "Head", "Leather", 60, 81, "+26 Sta +24 Agi +18 Str +30 NatureRes", nil, "192 Armor, +30 Nature Resistance, +26 Stamina, +24 Agility, +18 Strength", "", false, 1103, "", 0, 0, "", "", "", 0, false, 1 },
@@ -9243,8 +9244,8 @@ FG.ITEMS = {
     { 19900, "Zulian Stone Axe", 3, 3, "Two-Hand", "Axe", 60, 68, "+22 Int +44 AP +44 RAP +1% Crit", nil, "131 - 197 Damage, Speed 2.80, +22 Intellect, +44 Attack Power, +44 Ranged Attack Power, +1% Crit", "weapon", true, 71, "", 2800, 0, "", "", "", 0, false, 1 },
     { 19907, "Zulian Tigerhide Cloak", 3, 3, "Back", "Cloth", 60, 68, "+13 Agi +10 Sta +1% Hit", nil, "48 Armor, +13 Agility, +10 Stamina, +1% Hit", "", true, 1503, "", 0, 0, "", "", "", 0, false, 1 },
     { 273878, "[DNT] Crafted Tier Piece Placeholder", 4, 1, "Head", "Cloth", 60, 61, "", nil, nil, "", false, 1503, "", 0, 0, "", "", "", 0, false, 2 },
-    { 278989, "碎世者束带", 4, 1, "Waist", "Plate", 60, 72, "+27 Str +0.5% Crit +8 Sta +13 SP +8 Int", nil, nil, "", true, 3, "", 0, 0, "", "", "", 1797494309, true, 1 },
     { 278685, "统御臂甲", 4, 1, "Wrist", "Plate", 60, 75, "+23 Str +1.1% Expertise +10 Sta", nil, nil, "", true, 3, "", 0, 0, "", "", "", 1797582021, true, 1 },
+    { 286014, "레이븐록의 전쟁 뿔피리", 4, 1, "Trinket", "Jewelry", 60, 65, "", nil, nil, "", true, 1503, "", 0, 0, "", "", "", 1797699441, true, 1 },
     { 17802, "Thunderfury, Blessed Blade of the Windseeker DEPRECATED", 5, 3, "Main Hand", "Sword", 100, 80, "+5 Agi +8 Sta +8 FireRes +9 NatureRes", nil, "82 - 153 Damage, Speed 1.90, +16 - 30 extra damage, +8 Fire Resistance, +9 Nature Resistance, +5 Agility, +8 Stamina", "weapon", false, 399, "", 1900, 0, "", "", "", 0, false, 1 },
 }
 FG.FACTIONS = {
