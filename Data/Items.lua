@@ -7425,6 +7425,7 @@ FG.ITEMS = {
     { 22821, "Doomfinger", 4, 3, "Ranged", "Wand", 60, 92, "+1% Crit +16 SP", nil, "146 - 271 Damage, Speed 1.50, +1% Crit, +16 Spell Power", "weapon", true, 400, "", 1500, 0, "", "", "", 0, false, 1 },
     { 18544, "Doomhide Gauntlets", 4, 3, "Hands", "Leather", 60, 71, "+14 Sta +14 Agi +42 AP +42 RAP +8 FireRes +8 ShadowRes", nil, "133 Armor, +8 Fire Resistance, +8 Shadow Resistance, +14 Stamina, +14 Agility, +42 Attack Power, +42 Ranged Attack Power", "", true, 1103, "", 0, 0, "", "", "", 0, false, 1 },
     { 278956, "Doomseer Breastplate", 4, 1, "Chest", "Plate", 60, 72, "+13 Sta +29 Spi +59 Healing +20 SpellDmg +1% Crit", nil, nil, "", true, 3, "", 0, 0, "", "", "", 1797486623, false, 1 },
+    { 278987, "Doomwarden Spaulders", 4, 1, "Shoulder", "Leather", 60, 72, "+17 Str +1.2% Expertise +24 Sta +9 Def", nil, nil, "", true, 1103, "", 0, 0, "", "", "", 1797796701, false, 1 },
     { 19354, "Draconic Avenger", 4, 3, "Two-Hand", "Axe", 60, 71, "+21 Str +18 Sta +2% Parry", nil, "174 - 262 Damage, Speed 3.20, +21 Strength, +18 Stamina, +2% Parry", "weapon", true, 71, "", 3200, 0, "", "", "", 0, false, 1 },
     { 19358, "Draconic Maul", 4, 3, "Two-Hand", "Mace", 60, 70, "+27 Str +19 Sta +2% Crit", nil, "187 - 282 Damage, Speed 3.50, +27 Strength, +19 Stamina, +2% Crit", "weapon", true, 1091, "", 3500, 0, "", "", "", 0, false, 1 },
     { 17107, "Dragon's Blood Cape", 4, 3, "Back", "Cloth", 60, 73, "+22 Sta +9 Str +5 FireRes +5 ShadowRes +5 ArcaneRes", nil, "56 Armor, +5 Fire Resistance, +5 Shadow Resistance, +5 Arcane Resistance, +22 Stamina, +9 Strength", "", true, 1503, "", 0, 0, "", "", "", 0, false, 1 },
@@ -8716,6 +8717,7 @@ FG.ITEMS = {
     { 272097, "Raider Handwraps", 4, 1, "Hands", "Cloth", 60, 65, "+27 Int +15 Sta +24 Healing +8 SpellDmg", nil, nil, "", false, 1503, "Exalted, Darkspear Raiders", 0, 0, "", "", "", 0, false, 1 },
     { 272397, "Ranger's Belt", 4, 1, "Waist", "Mail", 60, 60, "+24 Agi +14 Int +11 Sta", nil, nil, "hunter", false, 4, "", 0, 4, "", "", "", 0, false, 1 },
     { 21520, "Ravencrest's Legacy", 4, 3, "One-Hand", "Sword", 60, 76, "+14 Sta +13 Str +9 Agi", nil, "84 - 157 Damage, Speed 2.10, +14 Stamina, +13 Strength, +9 Agility", "weapon", false, 399, "", 2100, 0, "", "", "", 0, false, 1 },
+    { 286014, "Ravenlock's War Horn", 4, 1, "Trinket", "Jewelry", 60, 65, "", nil, nil, "", true, 1503, "", 0, 0, "", "", "", 1797699441, false, 1 },
     { 21648, "Recomposed Boots", 4, 3, "Feet", "Cloth", 60, 76, "+21 Sta +13 Int +20 NatureRes +20 SP", nil, "80 Armor, +20 Nature Resistance, +21 Stamina, +13 Intellect, +20 Spell Power", "", false, 1503, "", 0, 0, "", "", "", 0, false, 1 },
     { 19348, "Red Dragonscale Protector", 4, 3, "Shield", "Shield", 60, 74, "+17 Int +6 Spi +6 Sta +37 Healing", nil, "2787 Armor, +17 Intellect, +6 Spirit, +6 Stamina, +37 Healing", "", true, 67, "", 0, 0, "", "", "", 0, false, 1 },
     { 272405, "Redeemer's Waistcord", 4, 1, "Waist", "Plate", 60, 60, "+24 Sta +23 Healing +8 SpellDmg +1% Crit", nil, nil, "paladin", false, 2, "", 0, 2, "", "", "", 0, false, 1 },
@@ -9245,7 +9247,6 @@ FG.ITEMS = {
     { 19907, "Zulian Tigerhide Cloak", 3, 3, "Back", "Cloth", 60, 68, "+13 Agi +10 Sta +1% Hit", nil, "48 Armor, +13 Agility, +10 Stamina, +1% Hit", "", true, 1503, "", 0, 0, "", "", "", 0, false, 1 },
     { 273878, "[DNT] Crafted Tier Piece Placeholder", 4, 1, "Head", "Cloth", 60, 61, "", nil, nil, "", false, 1503, "", 0, 0, "", "", "", 0, false, 2 },
     { 278685, "统御臂甲", 4, 1, "Wrist", "Plate", 60, 75, "+23 Str +1.1% Expertise +10 Sta", nil, nil, "", true, 3, "", 0, 0, "", "", "", 1797582021, true, 1 },
-    { 286014, "레이븐록의 전쟁 뿔피리", 4, 1, "Trinket", "Jewelry", 60, 65, "", nil, nil, "", true, 1503, "", 0, 0, "", "", "", 1797699441, true, 1 },
     { 17802, "Thunderfury, Blessed Blade of the Windseeker DEPRECATED", 5, 3, "Main Hand", "Sword", 100, 80, "+5 Agi +8 Sta +8 FireRes +9 NatureRes", nil, "82 - 153 Damage, Speed 1.90, +16 - 30 extra damage, +8 Fire Resistance, +9 Nature Resistance, +5 Agility, +8 Stamina", "weapon", false, 399, "", 1900, 0, "", "", "", 0, false, 1 },
 }
 FG.FACTIONS = {
