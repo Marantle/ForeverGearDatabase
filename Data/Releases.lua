@@ -5,6 +5,9 @@ local _, FG = ...
 
 -- stylua: ignore start
 FG.RELEASES = {
+    { "0.24.8", 1797943847, {
+        "Forever build 1.60.1.71542 changed 1 item.",
+    } },
     { "0.24.7", 1797858948, {
         "Forever build 1.60.1.71542 added 1 item and changed 1 item.",
     } },

@@ -7009,6 +7009,7 @@ FG.ITEMS = {
     { 19376, "Archimtiros' Ring of Reckoning", 4, 3, "Finger", "Jewelry", 60, 83, "+14 Agi +28 Sta", nil, "+14 Agility, +28 Stamina", "", false, 1503, "", 0, 0, "", "", "", 0, false, 1 },
     { 19910, "Arlokk's Grasp", 4, 3, "Off Hand", "Fist Weapon", 60, 65, "", nil, "49 - 92 Damage, Speed 1.50", "weapon Primal Blessing", true, 1101, "", 1500, 0, "", "Primal Blessing", "", 0, false, 1 },
     { 19922, "Arlokk's Hoodoo Stick", 3, 3, "Held In Off-hand", "Misc", 60, 68, "+8 Sta +1% Crit +22 Healing", nil, "+8 Stamina, +1% Crit, +22 Healing", "", true, 1503, "", 0, 0, "", "", "", 0, false, 1 },
+    { 278685, "Armplates of Dominion", 4, 1, "Wrist", "Plate", 60, 75, "+23 Str +1.1% Expertise +10 Sta", nil, nil, "", true, 3, "", 0, 0, "", "", "", 1797582021, false, 1 },
     { 13262, "Ashbringer", 5, 3, "Two-Hand", "Sword", 60, 76, "", nil, "201 - 247 Damage, Speed 3.00, +30 - 50 extra damage", "weapon", false, 7, "", 3000, 0, "", "", "", 0, false, 1 },
     { 19361, "Ashjre'thul, Crossbow of Smiting", 4, 3, "Ranged", "Crossbow", 60, 77, "+7 Sta +36 RAP", nil, "124 - 186 Damage, Speed 3.40, +7 Stamina, +36 Ranged Attack Power", "weapon", true, 13, "", 3400, 0, "", "", "", 0, false, 1 },
     { 19364, "Ashkandi, Greatsword of the Brotherhood", 4, 3, "Two-Hand", "Sword", 60, 81, "+33 Sta +86 AP +86 RAP", nil, "229 - 344 Damage, Speed 3.50, +33 Stamina, +86 Attack Power, +86 Ranged Attack Power", "weapon", true, 7, "", 3500, 0, "", "", "", 0, false, 1 },
@@ -9016,7 +9017,7 @@ FG.ITEMS = {
     { 278274, "Summitrider Footpads", 4, 1, "Feet", "Leather", 60, 70, "+18 Sta +15 Int +1.9% Hit +11 Spi +14 SP", nil, nil, "", true, 1103, "", 0, 0, "", "", "", 1796863756, false, 1 },
     { 278442, "Sunken Spaulders", 4, 1, "Shoulder", "Leather", 60, 68, "+15 Sta +22 Int +1% Crit +24 Healing +8 SpellDmg", nil, nil, "", true, 1103, "", 0, 0, "", "", "", 1796860156, false, 1 },
     { 272430, "Swarming Idol", 3, 1, "Relic", "Idol", 60, 65, "", nil, nil, "", false, 1024, "", 0, 0, "", "", "", 0, false, 1 },
-    { 274387, "Swiftfeather Arrow", 4, 1, "Ammo", "Ammo", 60, 65, "", nil, nil, "", false, 1503, "", 0, 0, "", "", "", 0, false, 0, "crafted", "Engineering (300)", 136243, 274389 },
+    { 274387, "Swiftfeather Arrow", 4, 1, "Ammo", "Ammo", 60, 65, "", nil, nil, "", false, 1503, "", 0, 0, "", "", "", 1797904283, false, 0, "crafted", "Engineering (300)", 136243, 274389 },
     { 274388, "Swiftstrike Shot", 4, 1, "Ammo", "Ammo", 60, 65, "", nil, nil, "", false, 1503, "", 0, 0, "", "", "", 0, false, 0, "crafted", "Engineering (300)", 136243, 274390 },
     { 22757, "Sylvan Crown", 3, 3, "Head", "Cloth", 60, 70, "+10 Sta +30 NatureRes +18 SP", nil, "80 Armor, +30 Nature Resistance, +10 Stamina, +18 Spell Power", "", false, 1503, "", 0, 0, "", "", "", 0, false, 2, "crafted", "Tailoring (300)", 136249, 22773 },
     { 22758, "Sylvan Shoulders", 3, 3, "Shoulder", "Cloth", 60, 70, "+18 Sta +20 NatureRes +7 SP", nil, "74 Armor, +20 Nature Resistance, +18 Stamina, +7 Spell Power", "", false, 1503, "", 0, 0, "", "", "", 0, false, 2, "crafted", "Tailoring (300)", 136249, 22772 },
@@ -9246,7 +9247,6 @@ FG.ITEMS = {
     { 19900, "Zulian Stone Axe", 3, 3, "Two-Hand", "Axe", 60, 68, "+22 Int +44 AP +44 RAP +1% Crit", nil, "131 - 197 Damage, Speed 2.80, +22 Intellect, +44 Attack Power, +44 Ranged Attack Power, +1% Crit", "weapon", true, 71, "", 2800, 0, "", "", "", 0, false, 1 },
     { 19907, "Zulian Tigerhide Cloak", 3, 3, "Back", "Cloth", 60, 68, "+13 Agi +10 Sta +1% Hit", nil, "48 Armor, +13 Agility, +10 Stamina, +1% Hit", "", true, 1503, "", 0, 0, "", "", "", 0, false, 1 },
     { 273878, "[DNT] Crafted Tier Piece Placeholder", 4, 1, "Head", "Cloth", 60, 61, "", nil, nil, "", false, 1503, "", 0, 0, "", "", "", 0, false, 2 },
-    { 278685, "统御臂甲", 4, 1, "Wrist", "Plate", 60, 75, "+23 Str +1.1% Expertise +10 Sta", nil, nil, "", true, 3, "", 0, 0, "", "", "", 1797582021, true, 1 },
     { 17802, "Thunderfury, Blessed Blade of the Windseeker DEPRECATED", 5, 3, "Main Hand", "Sword", 100, 80, "+5 Agi +8 Sta +8 FireRes +9 NatureRes", nil, "82 - 153 Damage, Speed 1.90, +16 - 30 extra damage, +8 Fire Resistance, +9 Nature Resistance, +5 Agility, +8 Stamina", "weapon", false, 399, "", 1900, 0, "", "", "", 0, false, 1 },
 }
 FG.FACTIONS = {
